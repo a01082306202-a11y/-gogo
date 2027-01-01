@@ -1,7 +1,5 @@
-// GogoApp.swift
-// 맨몸운동 챌린지 앱의 진입점
-
 import SwiftUI
+import SwiftData
 
 @main
 struct GogoApp: App {
@@ -9,5 +7,6 @@ struct GogoApp: App {
         WindowGroup {
             ContentView()
         }
+        .modelContainer(for: DailyRecord.self)
     }
 }
