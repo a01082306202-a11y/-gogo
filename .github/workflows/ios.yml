@@ -1,0 +1,36 @@
+name: iOS Build and Tests
+
+on:
+  push:
+    branches: [main, app-foundation]
+  pull_request:
+    branches: [main, app-foundation]
+  workflow_dispatch:
+
+jobs:
+  build-and-test:
+    runs-on: macos-15
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Show Xcode version
+        run: xcodebuild -version
+
+      - name: Build for iOS device (unsigned)
+        run: >-
+          xcodebuild
+          -project BodyweightChallenge.xcodeproj
+          -scheme Gogo
+          -destination 'generic/platform=iOS'
+          CODE_SIGNING_ALLOWED=NO
+          build
+
+      - name: Run unit and SwiftData integration tests
+        run: >-
+          xcodebuild
+          -project BodyweightChallenge.xcodeproj
+          -scheme Gogo
+          -destination 'platform=iOS Simulator,name=iPhone 16'
+          CODE_SIGNING_ALLOWED=NO
+          test
