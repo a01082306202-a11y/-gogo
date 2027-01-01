@@ -1,26 +1,15 @@
-# 데일리바디
+# 데일리바디 웹앱
 
-SwiftUI / SwiftData 기반의 iOS 맨몸운동 챌린지 앱입니다.
+HTML/CSS/JavaScript로 만든 정적 PWA입니다. 운동 기록은 브라우저 `localStorage`에 저장되고 서버로 보내지 않습니다. 서버 동기화는 제공하지 않으므로 다른 브라우저나 기기에서는 기록이 보이지 않습니다.
 
-## 포함 기능
-- 운동별 월간 목표, 일일 평균 목표, 완료 날짜, 누적량 및 진행률
-- 푸쉬업, 윗몸일으키기, 플랭크(초), 스쿼트
-- 달력 월 이동 및 운동별 날짜 기록 표시
-- 하루에 한 종목 또는 여러 종목 기록
-- 기존 기록 불러오기, 수량 수정, 선택 해제 후 삭제
-- SwiftData 로컬 영구 저장
+## 로컬 확인
+`index.html`을 브라우저에서 열어 기본 기능을 확인할 수 있습니다. PWA 설치와 오프라인 캐시는 HTTPS 또는 localhost 환경에서 동작합니다. 간단한 로컬 서버에서 확인하려면 저장소 루트에서 `python3 -m http.server 8000`을 실행하고 `http://localhost:8000`을 여세요.
 
-## 브랜드 자산
-- 앱 표시 이름: 데일리바디
-- `Branding/dailybody-icon.svg`는 아이콘 디자인 원본입니다. Xcode AppIcon에는 App Store 요구사항에 맞는 1024×1024 PNG를 만들어 추가해야 합니다. 현재 SVG는 App Store 업로드용 아이콘으로 바로 사용할 수 없습니다.
-- `AppStore/metadata-ko.md`: 한국어 스토어 설명 초안
-- `AppStore/privacy-policy-draft-ko.md`: 실제 운영자 정보가 필요한 개인정보 안내 초안
+## GitHub Pages 배포
+`.github/workflows/pages.yml`은 `app-foundation` 브랜치 변경 시 GitHub Pages로 정적 파일을 배포합니다. 저장소 Settings → Pages에서 Build and deployment source를 **GitHub Actions**로 설정하세요. 성공 후 Actions의 deploy job에 표시된 URL로 접속할 수 있습니다. 공개 전에 privacy.html의 운영자, 문의처, 시행일 자리표시자를 적절한 연락처로 완성하세요.
 
-## 로컬 빌드·실행
-1. Mac에서 Xcode 15 이상으로 `BodyweightChallenge.xcodeproj`를 엽니다.
-2. `Gogo` scheme과 iOS 17 이상 시뮬레이터를 선택합니다.
-3. Run으로 앱을 실행하고 Product → Test로 `GogoTests`를 실행합니다.
-4. 실제 기기 실행 시 Signing & Capabilities에서 본인 Apple 개발팀을 선택하고 고유한 Bundle Identifier를 설정합니다.
+## 개인정보와 저장 데이터
+개인정보 안내는 `privacy.html`에 있습니다. 기록은 이 브라우저의 로컬 저장소에만 저장됩니다. 모든 기록을 지우려면 앱 하단의 삭제 버튼을 사용하세요. 브라우저 캐시를 삭제해도 서비스 워커가 오프라인 앱 파일을 보관할 수 있으며, 운동 기록은 사이트 저장 공간을 지우거나 앱 안의 삭제 버튼으로 별도로 삭제됩니다.
 
-## 자동 검증
-`.github/workflows/ios.yml`은 GitHub Actions macOS runner에서 iOS 기기용 서명 없는 빌드와 시뮬레이터 테스트를 실행합니다. App Store 배포, 인증서/프로비저닝 설정, 실제 iPhone 검증은 Xcode와 개발자 계정에서 별도로 진행해야 합니다.
+## 화면과 접근성
+모바일·데스크톱 반응형 레이아웃, 키보드 조작 가능한 달력, 화면 낭독기용 상태 안내를 포함합니다. 아이콘 원본은 `Branding/dailybody-icon.svg`입니다.

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#102d24">
+  <meta name="description" content="맨몸운동을 기록하고 월간 목표와 꾸준함을 확인하는 데일리바디">
+  <title>데일리바디</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="Branding/dailybody-icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="데일리바디 홈"><span class="brand-mark" aria-hidden="true">✓</span><span>데일리바디</span></a>
+      <button id="install-button" class="quiet-button" type="button" hidden>설치</button>
+    </header>
+
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow">작은 기록, 꾸준한 변화</p>
+      <h1 id="page-title">오늘도 한 걸음,<br><span>내 페이스대로.</span></h1>
+      <p class="intro-copy">운동을 기록하고 이번 달의 나를 확인해요.</p>
+    </section>
+
+    <section class="summary card" aria-labelledby="summary-title">
+      <div class="section-heading"><div><p class="eyebrow">MONTHLY PROGRESS</p><h2 id="summary-title">이번 달 챌린지</h2></div><span id="month-label" class="month-chip"></span></div>
+      <div id="progress-list" class="progress-list"></div>
+    </section>
+
+    <section class="calendar-card card" aria-labelledby="calendar-title">
+      <div class="section-heading"><div><p class="eyebrow">YOUR ACTIVITY</p><h2 id="calendar-title">운동 달력</h2></div>
+        <div class="month-nav"><button id="prev-month" type="button" aria-label="이전 달">‹</button><button id="next-month" type="button" aria-label="다음 달">›</button></div>
+      </div>
+      <div class="calendar-weekdays" aria-hidden="true"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
+      <div id="calendar-grid" class="calendar-grid" role="grid" aria-label="월별 운동 기록"></div>
+      <p class="legend"><span></span> 운동 기록이 있는 날</p>
+    </section>
+
+    <section class="record-card card" aria-labelledby="record-title">
+      <div class="section-heading"><div><p class="eyebrow">DAILY CHECK-IN</p><h2 id="record-title">오늘의 기록</h2></div><span id="selected-date-label" class="date-chip"></span></div>
+      <p class="helper">운동한 양을 입력하고 저장하세요. 입력하지 않은 종목은 해당 날짜 기록에서 제외됩니다.</p>
+      <form id="record-form">
+        <div id="exercise-inputs" class="exercise-inputs"></div>
+        <button class="primary-button" type="submit">기록 저장</button>
+      </form>
+      <p id="status-message" class="status-message" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="privacy-note" aria-labelledby="privacy-title">
+      <h2 id="privacy-title">내 기록은 내 기기에</h2>
+      <p>운동 기록은 이 브라우저의 저장 공간에 보관되며 서버로 전송되지 않습니다. 브라우저 데이터를 지우거나 다른 기기에서 열면 기록이 사라지거나 동기화되지 않을 수 있어요.</p>
+      <button id="clear-data" class="text-button" type="button">모든 운동 기록 삭제</button>
+    </section>
+    <footer><span>데일리바디 · 내 페이스대로 건강한 습관</span><a href="AppStore/privacy-policy-draft-ko.md">개인정보 안내</a></footer>
+  </main>
+  <script src="app.js" defer></script>
+</body>
+</html>

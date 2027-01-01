@@ -1,0 +1,14 @@
+{
+  "name": "데일리바디",
+  "short_name": "데일리바디",
+  "description": "맨몸운동을 기록하고 월간 목표와 꾸준함을 확인해요.",
+  "lang": "ko-KR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f8f6",
+  "theme_color": "#102d24",
+  "icons": [
+    { "src": "Branding/dailybody-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
